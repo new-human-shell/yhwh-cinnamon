@@ -155,7 +155,6 @@ var runDialog = null;
 var lookingGlass = null;
 var lookingGlassUpdateID = 0;
 var wm = null;
-var binnamonShell = null;
 var a11yHandler = null;
 var messageTray = null;
 var notificationDaemon = null;
@@ -297,7 +296,6 @@ function start() {
     global.log = _logInfo;
 
     let cinnamonStartTime = new Date().getTime();
-    const binnamonSession = GLib.getenv('BINNAMON_SESSION') === '1';
 
     log(`About to start Cinnamon (${Meta.is_wayland_compositor() ? "Wayland" : "X11"} backend)`);
 
@@ -403,8 +401,7 @@ function start() {
 
     let startupAnimationEnabled = global.settings.get_boolean("startup-animation");
 
-    let do_startup_animation = !binnamonSession &&
-                                !global.session_running &&
+    let do_startup_animation = !global.session_running &&
                                 startupAnimationEnabled &&
                                 !software_rendering;
 
@@ -472,8 +469,6 @@ function start() {
     layoutManager.init();
     overview.init();
     expo.init();
-    if (binnamonSession)
-        binnamonShell = new imports.ui.binnamon.BinnamonShell();
 
     _addXletDirectoriesToSearchPath();
     _initUserSession();
@@ -482,7 +477,6 @@ function start() {
     _startDate = new Date();
 
     global.display.connect('restart', () => {
-        binnamonShell?.prepareRestart();
         global.real_restart();
         return true;
     });
@@ -525,12 +519,10 @@ function start() {
         }
     });
 
-    binnamonShell?.start();
-
     Promise.all([
         AppletManager.init(),
         ExtensionSystem.init(),
-        binnamonSession ? Promise.resolve() : DeskletManager.init(),
+        DeskletManager.init(),
         SearchProviderManager.init()
     ]).then(function() {
         createLookingGlass();
@@ -560,8 +552,7 @@ function start() {
                 return GLib.SOURCE_REMOVE;
             });
         } else {
-            if (!binnamonSession)
-                backgroundManager.showBackground();
+            backgroundManager.showBackground();
             setRunState(RunState.RUNNING);
         }
 
@@ -1420,7 +1411,6 @@ function getRunDialog() {
  * activation will be handled in muffin.
  */
 function activateWindow(window, time, workspaceNum) {
-    binnamonShell?.selectFromPanel(window);
     let activeWorkspaceNum = global.workspace_manager.get_active_workspace_index();
 
     if (!time)

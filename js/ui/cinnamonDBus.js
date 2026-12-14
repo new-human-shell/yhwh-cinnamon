@@ -44,9 +44,6 @@ const CinnamonIface =
                 <arg type="b" direction="in" name="flash"/> \
                 <arg type="s" direction="in" name="filename"/> \
             </method> \
-            <method name="ToggleScreenRecording"> \
-                <arg type="b" direction="out" name="recording"/> \
-            </method> \
             <method name="ShowOSD"> \
                 <arg type="a{sv}" direction="in" name="params"/> \
             </method> \
@@ -259,18 +256,6 @@ CinnamonDBus.prototype = {
         let screenshot = new Cinnamon.Screenshot();
         screenshot.screenshot(include_cursor, filename,
             Lang.bind(this, this._onScreenshotComplete, flash));
-    },
-
-    ToggleScreenRecording: function() {
-        if (!Main.screenRecorder)
-            throw new Error('Screen recording is unavailable.');
-
-        const stopping = Main.screenRecorder.recording;
-        const recording = Main.screenRecorder.toggle_recording();
-        if (!stopping && !recording)
-            throw new Error('Screen recording could not start.');
-
-        return recording;
     },
 
     ShowOSD: function(params) {
@@ -495,8 +480,7 @@ CinnamonDBus.prototype = {
         }
 
         let logical_index = global.display.xinerama_index_to_logical_index(index);
-        let rect = Main.binnamonShell?.getDesktopWorkRect(logical_index) ||
-            global.workspace_manager.get_active_workspace().get_work_area_for_monitor(logical_index);
+        let rect = global.workspace_manager.get_active_workspace().get_work_area_for_monitor(logical_index);
 
         return [rect.x, rect.y, rect.width, rect.height];
     },

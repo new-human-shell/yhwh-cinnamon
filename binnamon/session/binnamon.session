@@ -1,4 +1,0 @@
-[Cinnamon Session]
-Name=Binnamon
-RequiredComponents=cinnamon;org.cinnamon.ScreenSaver;
-DesktopName=X-Cinnamon
