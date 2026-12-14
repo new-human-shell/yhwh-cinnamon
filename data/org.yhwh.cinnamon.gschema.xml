@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="cinnamon">
+  <schema id="org.yhwh.cinnamon" path="/org/yhwh/cinnamon/">
+    <key name="mode" type="s">
+      <choices>
+        <choice value="dawkins"/>
+        <choice value="nietzsche"/>
+        <choice value="samuel"/>
+        <choice value="genesis"/>
+        <choice value="exodus"/>
+        <choice value="yue"/>
+      </choices>
+      <default>'genesis'</default>
+      <summary>YHWH-ness</summary>
+      <description>The voice, music and background of the desktop.</description>
+    </key>
+    <key name="mode-wallpaper" type="b">
+      <default>true</default>
+      <summary>Follow YHWH-ness for the wallpaper</summary>
+    </key>
+    <key name="show-media" type="b">
+      <default>true</default>
+      <summary>Show the YHWH player in the panel</summary>
+    </key>
+    <key name="inbox-enabled" type="b">
+      <default>true</default>
+      <summary>Deliver letters to the desktop inbox</summary>
+    </key>
+    <key name="inbox-notifications" type="b">
+      <default>true</default>
+      <summary>Notify when a letter arrives</summary>
+    </key>
+    <key name="inbox-interval" type="i">
+      <range min="1" max="1440"/>
+      <default>5</default>
+      <summary>Minutes between new letters</summary>
+    </key>
+    <key name="house-reminder" type="b">
+      <default>true</default>
+      <summary>Show the house reminder in the Abe desklet</summary>
+    </key>
+  </schema>
+</schemalist>

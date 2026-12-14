@@ -1,0 +1,6 @@
+{
+    "uuid": "media@yhwh",
+    "name": "YHWH Songs",
+    "description": "Play the current level's song or open the songbook.",
+    "icon": "media-playback-start-symbolic"
+}

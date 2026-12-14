@@ -1,0 +1,45 @@
+.abe-desklet {
+    width: 292px;
+    spacing: 14px;
+    padding: 16px 18px 18px;
+    color: #f5ece0;
+    background-color: rgba(32, 27, 23, 0.94);
+    border: 1px solid rgba(239, 202, 146, 0.4);
+    border-radius: 8px;
+}
+
+.abe-desklet-masthead {
+    spacing: 12px;
+}
+
+.abe-desklet-mark {
+    color: #f5cc92;
+    font-size: 19px;
+}
+
+.abe-desklet-mode {
+    color: #d6c6b2;
+    font-size: 12px;
+}
+
+.abe-desklet-aside {
+    font-size: 17px;
+}
+
+.abe-desklet-reminder {
+    font-size: 12px;
+    color: #d6c6b2;
+}
+
+.abe-desklet-inbox {
+    padding: 6px 10px;
+    border: 1px solid #96724f;
+    border-radius: 4px;
+    color: #f5cc92;
+}
+
+.abe-desklet-inbox:hover,
+.abe-desklet-inbox:focus {
+    color: #211a14;
+    background-color: #f5cc92;
+}

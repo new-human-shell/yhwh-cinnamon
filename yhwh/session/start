@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -eu
+
+export XDG_CURRENT_DESKTOP=X-Cinnamon
+export XDG_SESSION_DESKTOP=yhwh-cinnamon
+export DESKTOP_SESSION=yhwh-cinnamon
+export DCONF_PROFILE="$YHWH_CINNAMON_ROOT/share/yhwh-cinnamon/dconf-profile"
+export FONTCONFIG_FILE="$YHWH_CINNAMON_ROOT/share/yhwh-cinnamon/fontconfig.conf"
+export YHWH_MEDIA="$YHWH_CINNAMON_ROOT/bin/yhwh-media"
+# Use this fork's defaults instead of the stock Cinnamon schema bundle.
+unset NIX_GSETTINGS_OVERRIDES_DIR CINNAMON_JS
+for schemas in "$YHWH_CINNAMON_ROOT"/share/gsettings-schemas/*; do
+    export XDG_DATA_DIRS="$schemas:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+done
+
+exec "$YHWH_SESSION_MANAGER" --session=yhwh-cinnamon "$@"

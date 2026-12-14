@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=YHWH Cinnamon
+Comment=𐤉𐤄𐤅𐤄 in the desktop shell
+Exec=@session@
+TryExec=@session@
+Type=Application
+DesktopNames=X-Cinnamon
+X-LightDM-DesktopName=X-Cinnamon

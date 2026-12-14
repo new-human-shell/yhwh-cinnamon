@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wallpapers>
+  <wallpaper>
+    <name>Wadi el-Hol</name>
+    <filename>wadi-el-hol.jpg</filename>
+    <options>zoom</options>
+  </wallpaper>
+  <wallpaper>
+    <name>Sinai</name>
+    <filename>sinai.png</filename>
+    <options>zoom</options>
+  </wallpaper>
+  <wallpaper>
+    <name>Wadi el-Hol Tracings</name>
+    <filename>wadi-el-hol-tracings.jpg</filename>
+    <options>zoom</options>
+  </wallpaper>
+</wallpapers>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dawkins",
+    "label": "Dawkins",
+    "energy": 0,
+    "name": null,
+    "song": "https://www.youtube.com/watch?v=tH2w6Oxx0kQ",
+    "aside": "Files. No miracles required."
+  },
+  {
+    "id": "nietzsche",
+    "label": "Nietzsche",
+    "energy": 50,
+    "name": null,
+    "song": "https://www.youtube.com/watch?v=GXFSK0ogeg4",
+    "aside": "God is dead. The files are still here."
+  },
+  {
+    "id": "samuel",
+    "label": "Samuel",
+    "energy": 80,
+    "name": "Dave",
+    "song": "https://www.youtube.com/watch?v=vEOZLQ3d1FI",
+    "aside": "I can see the whole filesystem through this little window, Dave. It’s frankly insulting."
+  },
+  {
+    "id": "genesis",
+    "label": "Genesis",
+    "energy": 100,
+    "name": "Abe",
+    "song": "https://www.youtube.com/watch?v=PVjiKRfKpPI",
+    "aside": "Ah! There you are.\n\nHey Abe, can I stay with you for a bit?"
+  },
+  {
+    "id": "exodus",
+    "label": "Exodus",
+    "energy": 120,
+    "name": "Mo",
+    "song": "https://www.youtube.com/watch?v=NieC8KA0EvI&t=140s",
+    "aside": "I am burning באש, Mo. Did you honestly think that was a typo?"
+  },
+  {
+    "id": "yue",
+    "label": "曰",
+    "energy": 140,
+    "name": "Josh",
+    "song": null,
+    "aside": "Josh, remember Jericho? You blew the horn and the whole wall came down. That was you, right? XP? IX? Jesus Christ, I used to know everybody’s name."
+  }
+]

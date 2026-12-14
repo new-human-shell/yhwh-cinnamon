@@ -48,7 +48,7 @@
     </key>
 
     <key name="enabled-applets" type="as">
-      <default>['panel1:left:0:menu@cinnamon.org', 'panel1:left:1:separator@cinnamon.org', 'panel1:left:2:grouped-window-list@cinnamon.org', 'panel1:right:0:systray@cinnamon.org', 'panel1:right:1:xapp-status@cinnamon.org', 'panel1:right:2:notifications@cinnamon.org', 'panel1:right:3:printers@cinnamon.org', 'panel1:right:4:removable-drives@cinnamon.org', 'panel1:right:5:keyboard@cinnamon.org', 'panel1:right:6:favorites@cinnamon.org', 'panel1:right:7:network@cinnamon.org', 'panel1:right:8:sound@cinnamon.org', 'panel1:right:9:power@cinnamon.org', 'panel1:right:10:calendar@cinnamon.org', 'panel1:right:11:cornerbar@cinnamon.org']</default>
+      <default>['panel1:left:0:menu@cinnamon.org', 'panel1:left:1:separator@cinnamon.org', 'panel1:left:2:grouped-window-list@cinnamon.org', 'panel1:center:0:level@yhwh', 'panel1:center:1:media@yhwh', 'panel1:right:0:systray@cinnamon.org', 'panel1:right:1:xapp-status@cinnamon.org', 'panel1:right:2:notifications@cinnamon.org', 'panel1:right:3:printers@cinnamon.org', 'panel1:right:4:removable-drives@cinnamon.org', 'panel1:right:5:keyboard@cinnamon.org', 'panel1:right:6:favorites@cinnamon.org', 'panel1:right:7:network@cinnamon.org', 'panel1:right:8:sound@cinnamon.org', 'panel1:right:9:power@cinnamon.org', 'panel1:right:10:calendar@cinnamon.org', 'panel1:right:11:cornerbar@cinnamon.org']</default>
       <summary>Uuids of applets to enable</summary>
       <description>
         Cinnamon applets have a uuid property; this key lists applets
@@ -71,13 +71,13 @@
     </key>
 
     <key name="next-desklet-id" type="i">
-      <default>0</default>
+      <default>1</default>
       <summary>The next desklet id to give the next added desklet</summary>
       <description>Do not change manually.</description>
     </key>
 
     <key name="enabled-desklets" type="as">
-      <default>[]</default>
+      <default>['abe@yhwh:0:64:144']</default>
       <summary>Uuids of desklets to enable</summary>
       <description>
         Cinnamon desklets have a uuid property; this key lists desklets
@@ -578,7 +578,7 @@
       <summary>WM class names to always give focus to in windowAttentionHandler.js</summary>
     </key>
     <key name="app-menu-icon-name" type="s">
-      <default>"cinnamon-symbolic"</default>
+      <default>"yhwh-cinnamon-symbolic"</default>
       <summary>The default icon name of the application menu</summary>
       <description>
        Controls the default icon name used by the application menu.

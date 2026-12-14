@@ -1,0 +1,8 @@
+{
+  "uuid": "abe@yhwh",
+  "name": "Abe",
+  "description": "YHWH at home on your desktop, with a door to the inbox.",
+  "icon": "mail-unread-symbolic",
+  "prevent-decorations": true,
+  "max-instances": 1
+}

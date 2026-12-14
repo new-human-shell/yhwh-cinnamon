@@ -28,6 +28,8 @@ NOTIFICATION_DISPLAY_SCREENS = [
     ("fixed-screen", _("The monitor specified below"))
 ]
 
+YHWH_SETTINGS = "org.yhwh.cinnamon"
+
 
 class Module:
     name = "notifications"
@@ -35,7 +37,7 @@ class Module:
     category = "prefs"
 
     def __init__(self, content_box):
-        keywords = _("notifications")
+        keywords = _("notifications, letters, inbox, mail, abe, yhwh")
         sidePage = SidePage(_("Notifications"), "cs-notifications", keywords, content_box, module=self)
         self.sidePage = sidePage
 
@@ -77,6 +79,17 @@ class Module:
 
         button = Button(_("Display a test notification"), self.send_test)
         settings.add_reveal_row(button, "org.cinnamon.desktop.notifications", "display-notifications")
+
+        settings = page.add_section(_("Letters from YHWH"))
+
+        switch = GSettingsSwitch(_("Deliver letters to the desktop inbox"), YHWH_SETTINGS, "inbox-enabled")
+        settings.add_row(switch)
+
+        switch = GSettingsSwitch(_("Notify when a letter arrives"), YHWH_SETTINGS, "inbox-notifications")
+        settings.add_reveal_row(switch, YHWH_SETTINGS, "inbox-enabled")
+
+        spin = GSettingsSpinButton(_("Time between letters"), YHWH_SETTINGS, "inbox-interval", _("minutes"), 1, 1440, 1)
+        settings.add_reveal_row(spin, YHWH_SETTINGS, "inbox-enabled")
 
         settings = page.add_section(_("Media keys OSD"))
 

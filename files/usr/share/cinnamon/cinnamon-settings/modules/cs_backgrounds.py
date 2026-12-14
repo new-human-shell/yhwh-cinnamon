@@ -166,7 +166,7 @@ class Module:
     comment = _("Change your desktop's background")
 
     def __init__(self, content_box):
-        keywords = _("background, picture, slideshow")
+        keywords = _("background, picture, slideshow, wadi el-hol, sinai, exodus, yhwh-ness")
         self.sidePage = SidePage(_("Backgrounds"), "cs-backgrounds", keywords, content_box, module=self)
 
     def on_module_selected(self):
@@ -305,6 +305,11 @@ class Module:
             widget = ColorsWidget(size_group)
             settings.add_row(widget)
 
+            settings = page.add_section(_("YHWH-ness"))
+            widget = GSettingsSwitch(_("Follow the current mode"), "org.yhwh.cinnamon", "mode-wallpaper")
+            widget.set_tooltip_text(_("Use Wadi el-Hol for the desktop and Sinai in Exodus."))
+            settings.add_row(widget)
+
     def is_row_separator(self, model, iter, data):
         return model.get_value(iter, 0)
 
@@ -321,6 +326,12 @@ class Module:
         folder_list = []
         properties_dir = "/usr/share/cinnamon-background-properties"
         backgrounds = []
+
+        yhwh_gallery = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../yhwh/wallpapers/backgrounds.xml"))
+        if os.path.isfile(yhwh_gallery):
+            display_name = _("YHWH")
+            backgrounds.append([[False, "xsi-wallpaper-symbolic", display_name, yhwh_gallery, BACKGROUND_COLLECTION_TYPE_XML], display_name, 0])
+
         if os.path.exists(properties_dir):
             for i in os.listdir(properties_dir):
                 if i.endswith(".xml"):
@@ -558,6 +569,9 @@ class Module:
                                     locName = self.splitLocaleCode(propAttr.get(locAttrName)) if locAttrName in propAttr else ("", "")
                                     names.append((locName, wpName))
                         wallpaperData["name"] = self.getLocalWallpaperName(names, loc)
+
+                        if wallpaperData.get("filename"):
+                            wallpaperData["filename"] = os.path.join(os.path.dirname(filename), wallpaperData["filename"])
 
                         if "filename" in wallpaperData and wallpaperData["filename"] != "" and os.path.exists(wallpaperData["filename"]) and os.access(wallpaperData["filename"], os.R_OK):
                             if wallpaperData["name"] == "":

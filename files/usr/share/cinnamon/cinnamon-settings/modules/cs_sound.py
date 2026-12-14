@@ -489,7 +489,7 @@ class Module:
     comment = _("Manage sound settings")
 
     def __init__(self, content_box):
-        keywords = _("sound, media, music, speakers, audio, microphone, headphone")
+        keywords = _("sound, media, music, speakers, audio, microphone, headphone, yhwh")
         self.sidePage = SidePage(_("Sound"), "cs-sound", keywords, content_box, module=self)
         self.sound_settings = Gio.Settings(CINNAMON_DESKTOP_SOUNDS)
 
@@ -602,6 +602,10 @@ class Module:
         soundsVolumeSection = page.add_section(_("Sounds Volume"))
         self.soundsVolume = VolumeBar(self.controller.get_vol_max_norm(), 100)
         soundsVolumeSection.add_row(self.soundsVolume)
+
+        section = page.add_section(_("YHWH songs"))
+        switch = GSettingsSwitch(_("Show the player in the panel"), "org.yhwh.cinnamon", "show-media")
+        section.add_row(switch)
 
         soundsSection = SoundBox(_("Sounds"))
         page.pack_start(soundsSection, True, True, 0)

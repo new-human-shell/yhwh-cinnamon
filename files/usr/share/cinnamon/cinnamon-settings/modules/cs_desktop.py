@@ -19,7 +19,7 @@ class Module:
     comment = _("Manage your desktop icons")
 
     def __init__(self, content_box):
-        keywords = _("desktop, home, button, trash")
+        keywords = _("desktop, home, button, trash, abe, house, yhwh")
         sidePage = SidePage(_("Desktop"), "cs-desktop", keywords, content_box,
                             module=self)
         self.sidePage = sidePage
@@ -58,4 +58,10 @@ class Module:
         page.set_margin_start(80)
         page.set_margin_end(80)
 
+        self.sidePage.add_widget(page)
+
+        page = SettingsPage()
+        settings = page.add_section(_("The Abe desklet"))
+        switch = GSettingsSwitch(_("Show the house reminder"), "org.yhwh.cinnamon", "house-reminder")
+        settings.add_row(switch)
         self.sidePage.add_widget(page)

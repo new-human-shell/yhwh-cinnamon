@@ -527,6 +527,12 @@ function start() {
     ]).then(function() {
         createLookingGlass();
 
+        try {
+            imports.ui.yhwh.start();
+        } catch (error) {
+            global.logError('YHWH session: ' + error);
+        }
+
         a11yHandler = new Accessibility.A11yHandler();
 
         // We only warn if software_rendering is not of the user's volition.
